@@ -1,10 +1,11 @@
 const router = require("express").Router();
-const client_controller = require("../controllers/clientController");
-const authMiddleware = require("../middlewares/auth.middleware");
+const clientController = require("../controllers/clientController");
+const authMiddleware = require("../middlewares/auth.middleware"); // Si tu as JWT
 
-router.get("/liste", authMiddleware, client_controller.getAllClients);
-router.get("/:idclient", authMiddleware, client_controller.getClientById);
-router.post("/create", authMiddleware, client_controller.createClient);
-router.put("/edit/:idclient", authMiddleware, client_controller.updateClient);
+router.get("/liste", authMiddleware, clientController.getAllClients);
+router.get("/:id", authMiddleware, clientController.getClientById);
+router.post("/create", authMiddleware, clientController.createClient);
+router.put("/edit/:id", authMiddleware, clientController.updateClient);
+router.delete("/delete/:id", authMiddleware, clientController.deleteClient);
 
 module.exports = router;

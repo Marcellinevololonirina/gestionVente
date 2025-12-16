@@ -1,8 +1,10 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import authService from '../services/auth.service';
+import { useAuth } from '../auth/AuthProvider'
 
 const Login: React.FC = () => {
+    const { login } = useAuth()
+
     const [username, setUsername] = useState('')
     const [password, setPassword] = useState('')
     const [error, setError] = useState('')
@@ -11,20 +13,15 @@ const Login: React.FC = () => {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
         try {
-            const res = await authService.login(username, password)
-            if (res.token) {
-                navigate('/dashboard')
-            } else {
-                setError('Nom d’utilisateur ou mot de passe incorrect')
-            }
+            await login(username, password)
+            navigate('/dashboard')
         } catch (err) {
-            console.error(err)
-            setError('Erreur lors de la connexion')
+            setError("Nom d’utilisateur ou mot de passe incorrect")
         }
     }
 
     return (
-        <div className="flex justify-center items-center h-screen bg-gray-100">
+        <div className="min-h-screen flex items-center justify-center bg-gray-100">
             <form
                 onSubmit={handleSubmit}
                 className="bg-white p-8 rounded shadow w-full max-w-md"

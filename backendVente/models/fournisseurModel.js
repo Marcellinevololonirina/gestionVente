@@ -1,32 +1,43 @@
 const db = require("../config/db");
 
-exports.findAll = () =>
-    db.query("SELECT * FROM fournisseur ORDER BY nomfournisseur ASC");
+exports.findAll = () => {
+    return db.query("SELECT * FROM fournisseurs ORDER BY nom ASC");
+};
 
-exports.findById = (id) =>
-    db.query("SELECT * FROM fournisseur WHERE idfournisseur=$1", [id]);
+exports.findById = (id) => {
+    return db.query("SELECT * FROM fournisseurs WHERE id = $1", [id]);
+};
 
 exports.create = (body) => {
-    const sql =
-        "INSERT INTO fournisseur (nomfournisseur, adressefournisseur, telephonefournisseur) VALUES ($1,$2,$3) RETURNING *";
+    const sql = `
+    INSERT INTO fournisseurs (nom, adresse, telephone)
+    VALUES ($1, $2, $3)
+    RETURNING *
+  `;
     return db.query(sql, [
-        body.nomfournisseur,
-        body.adressefournisseur,
-        body.telephonefournisseur,
+        body.nom,
+        body.adresse || null,
+        body.telephone || null,
     ]);
 };
 
 exports.update = (id, body) => {
-    const sql =
-        "UPDATE fournisseur SET nomfournisseur=$1, adressefournisseur=$2, telephonefournisseur=$3 WHERE idfournisseur=$4";
+    const sql = `
+    UPDATE fournisseurs
+    SET nom = $1,
+        adresse = $2,
+        telephone = $3
+    WHERE id = $4
+    RETURNING *
+  `;
     return db.query(sql, [
-        body.nomfournisseur,
-        body.adressefournisseur,
-        body.telephonefournisseur,
+        body.nom,
+        body.adresse || null,
+        body.telephone || null,
         id,
     ]);
 };
 
-
-exports.remove = (id) =>
-    db.query("DELETE FROM fournisseur WHERE idfournisseur=$1", [id]);
+exports.remove = (id) => {
+    return db.query("DELETE FROM fournisseurs WHERE id = $1", [id]);
+};

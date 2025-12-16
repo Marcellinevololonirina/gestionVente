@@ -2,17 +2,21 @@ const Medicament = require("../models/medicamentModel");
 
 exports.getAll = async (req, res) => {
     try {
-        const data = await Medicament.findAll();
-        res.json(data.rows);
+        const result = await Medicament.findAll();
+        res.json(result.rows);
     } catch (err) {
+        console.error(err);
         res.status(500).json({ message: "Erreur serveur" });
     }
 };
 
 exports.getById = async (req, res) => {
     try {
-        const data = await Medicament.findById(req.params.id);
-        res.json(data.rows[0]);
+        const result = await Medicament.findById(req.params.id);
+        if (result.rows.length === 0)
+            return res.status(404).json({ message: "Médicament non trouvé" });
+
+        res.json(result.rows[0]);
     } catch (err) {
         res.status(500).json({ message: "Erreur serveur" });
     }
@@ -21,16 +25,17 @@ exports.getById = async (req, res) => {
 exports.create = async (req, res) => {
     try {
         const result = await Medicament.create(req.body);
-        res.json({ message: "Médicament créé", medicament: result.rows[0] });
+        res.status(201).json(result.rows[0]);
     } catch (err) {
+        console.error(err);
         res.status(500).json({ message: "Erreur serveur" });
     }
 };
 
 exports.update = async (req, res) => {
     try {
-        await Medicament.update(req.params.id, req.body);
-        res.json({ message: "Médicament modifié" });
+        const result = await Medicament.update(req.params.id, req.body);
+        res.json(result.rows[0]);
     } catch (err) {
         res.status(500).json({ message: "Erreur serveur" });
     }

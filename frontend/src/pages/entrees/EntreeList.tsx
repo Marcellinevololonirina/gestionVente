@@ -20,8 +20,8 @@ const EntreeList: React.FC = () => {
 
     return (
         <div>
-            <h2>Liste des Entrées</h2>
             <Link to="/entrees/create" className="btn">Ajouter Entrée</Link>
+            <h2 className="text-center">Liste des Entrées</h2>
             <table className="table-auto w-full mt-4">
                 <thead>
                     <tr>

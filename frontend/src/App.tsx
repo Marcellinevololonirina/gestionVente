@@ -1,5 +1,6 @@
-import React from 'react'
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
+import ProtectedRoute from './components/ProtectedRoute'
+import DashboardLayout from './layouts/DashboardLayout'
 
 // Pages
 import Login from './pages/Login'
@@ -15,157 +16,51 @@ import EntreeForm from './pages/entrees/EntreeForm'
 import VenteList from './pages/ventes/VenteList'
 import VenteForm from './pages/ventes/VenteForm'
 
-// Composant pour protéger les routes
-import ProtectedRoute from './components/ProtectedRoute'
-
 const App: React.FC = () => {
   return (
-
     <Routes>
-      {/* Routes publiques */}
+      {/* Redirection par défaut */}
+      <Route path="/" element={<Navigate to="/login" />} />
+
+      {/* Route publique */}
       <Route path="/login" element={<Login />} />
 
-      {/* Routes protégées */}
+      {/* Routes protégées AVEC sidebar */}
       <Route
-        path="/dashboard"
         element={
           <ProtectedRoute>
-            <Dashboard />
+            <DashboardLayout />
           </ProtectedRoute>
         }
-      />
+      >
+        <Route path="/dashboard" element={<Dashboard />} />
 
-      {/* Clients */}
-      <Route
-        path="/clients"
-        element={
-          <ProtectedRoute>
-            <ClientList />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/clients/create"
-        element={
-          <ProtectedRoute>
-            <ClientForm />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/clients/edit/:id"
-        element={
-          <ProtectedRoute>
-            <ClientForm />
-          </ProtectedRoute>
-        }
-      />
+        {/* Clients */}
+        <Route path="/clients" element={<ClientList />} />
+        <Route path="/clients/create" element={<ClientForm />} />
+        <Route path="/clients/edit/:id" element={<ClientForm />} />
 
-      {/* Fournisseurs */}
-      <Route
-        path="/fournisseurs"
-        element={
-          <ProtectedRoute>
-            <FournisseurList />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/fournisseurs/create"
-        element={
-          <ProtectedRoute>
-            <FournisseurForm />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/fournisseurs/edit/:id"
-        element={
-          <ProtectedRoute>
-            <FournisseurForm />
-          </ProtectedRoute>
-        }
-      />
+        {/* Fournisseurs */}
+        <Route path="/fournisseurs" element={<FournisseurList />} />
+        <Route path="/fournisseurs/create" element={<FournisseurForm />} />
+        <Route path="/fournisseurs/edit/:id" element={<FournisseurForm />} />
 
-      {/* Médicaments */}
-      <Route
-        path="/medicaments"
-        element={
-          <ProtectedRoute>
-            <MedicamentList />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/medicaments/create"
-        element={
-          <ProtectedRoute>
-            <MedicamentForm />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/medicaments/edit/:id"
-        element={
-          <ProtectedRoute>
-            <MedicamentForm />
-          </ProtectedRoute>
-        }
-      />
+        {/* Médicaments */}
+        <Route path="/medicaments" element={<MedicamentList />} />
+        <Route path="/medicaments/create" element={<MedicamentForm />} />
+        <Route path="/medicaments/edit/:id" element={<MedicamentForm />} />
 
-      {/* Entrées */}
-      <Route
-        path="/entrees"
-        element={
-          <ProtectedRoute>
-            <EntreeList />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/entrees/create"
-        element={
-          <ProtectedRoute>
-            <EntreeForm />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/entrees/edit/:id"
-        element={
-          <ProtectedRoute>
-            <EntreeForm />
-          </ProtectedRoute>
-        }
-      />
+        {/* Entrées */}
+        <Route path="/entrees" element={<EntreeList />} />
+        <Route path="/entrees/create" element={<EntreeForm />} />
+        <Route path="/entrees/edit/:id" element={<EntreeForm />} />
 
-      {/* Ventes */}
-      <Route
-        path="/ventes"
-        element={
-          <ProtectedRoute>
-            <VenteList />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/ventes/create"
-        element={
-          <ProtectedRoute>
-            <VenteForm />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/ventes/edit/:id"
-        element={
-          <ProtectedRoute>
-            <VenteForm />
-          </ProtectedRoute>
-        }
-      />
+        {/* Ventes */}
+        <Route path="/ventes" element={<VenteList />} />
+        <Route path="/ventes/create" element={<VenteForm />} />
+        <Route path="/ventes/edit/:id" element={<VenteForm />} />
+      </Route>
     </Routes>
-
   )
 }
 

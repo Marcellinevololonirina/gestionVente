@@ -1,13 +1,20 @@
-import api from './api'
+import axios from "axios";
 
-const ENDPOINT = '/medicaments'
+// URL de ton backend
+const API_URL = "http://localhost:8081/medicaments";
+
+// Auth header (optionnel : commenter si tu testes sans JWT)
+const authHeader = () => {
+    const token = localStorage.getItem("token");
+    return token ? { Authorization: `Bearer ${token}` } : {};
+};
 
 const medicamentService = {
-    getAll: () => api.get(ENDPOINT),
-    getById: (id: number) => api.get(`${ENDPOINT}/${id}`),
-    create: (data: any) => api.post(ENDPOINT, data),
-    update: (id: number, data: any) => api.put(`${ENDPOINT}/${id}`, data),
-    remove: (id: number) => api.delete(`${ENDPOINT}/${id}`),
-}
+    getAll: () => axios.get(`${API_URL}/liste`, { headers: authHeader() }),
+    getById: (id: number) => axios.get(`${API_URL}/${id}`, { headers: authHeader() }),
+    create: (data: any) => axios.post(`${API_URL}/create`, data, { headers: authHeader() }),
+    update: (id: number, data: any) => axios.put(`${API_URL}/edit/${id}`, data, { headers: authHeader() }),
+    remove: (id: number) => axios.delete(`${API_URL}/delete/${id}`, { headers: authHeader() }),
+};
 
-export default medicamentService
+export default medicamentService;
