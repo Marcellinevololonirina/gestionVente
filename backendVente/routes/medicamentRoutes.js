@@ -7,3 +7,5 @@ router.get("/:id", auth, controller.getById);
 router.post("/create", auth, controller.create);
 router.put("/edit/:id", auth, controller.update);
 router.delete("/delete/:id", auth, controller.delete);
+
+module.exports = router;

@@ -3,45 +3,43 @@ import { Link } from 'react-router-dom'
 import entreeService from '../../services/entree.service'
 
 const EntreeList: React.FC = () => {
-    const [entrees, setEntrees] = useState<any[]>([])
+    const [entrees, setEntrees] = useState<any[]>([]);
 
-    const fetchEntrees = async () => {
-        const res = await entreeService.getAll()
-        setEntrees(res.data)
-    }
 
-    useEffect(() => { fetchEntrees() }, [])
+
+    const load = async () => {
+        const res = await entreeService.getAll();
+        setEntrees(res.data);
+    };
+
+    useEffect(() => { load(); }, []);
 
     const handleDelete = async (id: number) => {
-        if (!confirm('Supprimer cette entrée ?')) return;
-        await entreeService.remove(id)
-        fetchEntrees()
-    }
+        await entreeService.remove(id);
+        load();
+    };
 
     return (
         <div>
             <Link to="/entrees/create" className="btn">Ajouter Entrée</Link>
             <h2 className="text-center">Liste des Entrées</h2>
-            <table className="table-auto w-full mt-4">
+            <table className="table-auto w-full border-collapse border border-gray-300">
                 <thead>
-                    <tr>
-                        <th>ID Médicament</th>
-                        <th>Nom Médicament</th>
-                        <th>Quantité</th>
-                        <th>Date Entrée</th>
-                        <th>Actions</th>
+                    <tr className="bg-gray-200">
+                        <th className="border px-2 py-1">Médicament</th>
+                        <th className="border px-2 py-1">Quantité</th>
+                        <th className="border px-2 py-1">Date</th>
+                        <th className="border px-2 py-1">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     {entrees.map(e => (
-                        <tr key={e.id_entree}>
-                            <td>{e.idmedicament}</td>
-                            <td>{e.designation_med}</td>
-                            <td>{e.qte_entree}</td>
-                            <td>{e.date_entree}</td>
-                            <td>
-                                <Link to={`/entrees/edit/${e.id_entree}`} className="mr-2 text-blue-500">Modifier</Link>
-                                <button onClick={() => handleDelete(e.id_entree)} className="text-red-500">Supprimer</button>
+                        <tr key={e.id}>
+                            <td className="border px-2 py-1 text-center">{e.nom_medicament}</td>
+                            <td className="border px-2 py-1 text-center">{e.quantite}</td>
+                            <td className="border px-2 py-1 text-center">{e.date_entree}</td>
+                            <td className="border px-2 py-1 text-center">
+                                <button onClick={() => handleDelete(e.id)}>Supprimer</button>
                             </td>
                         </tr>
                     ))}

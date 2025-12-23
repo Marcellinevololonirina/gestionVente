@@ -30,27 +30,27 @@ const ClientList: React.FC = () => {
 
   return (
     <div>
-      <Link to="/clients/create">Ajouter Client</Link>
-      <h2 className="text-center" >Liste des clients</h2>
+      <Link to="/clients/create" className="bg-blue-500 text-white p-2 rounded">Ajouter Client</Link>
+      <h2 className="text-center text-2xl font-bold my-4">Liste des clients</h2>
 
-      <table className="table-auto w-full mt-4">
+      <table className="table-auto w-full border-collapse border border-gray-300">
         <thead>
-          <tr>
-            <th>Nom</th>
-            <th>Adresse</th>
-            <th>Téléphone</th>
-            <th>Actions</th>
+          <tr className="bg-gray-200">
+            <th className="border px-2 py-1">Nom</th>
+            <th className="border px-2 py-1">Adresse</th>
+            <th className="border px-2 py-1">Téléphone</th>
+            <th className="border px-2 py-1">Actions</th>
           </tr>
         </thead>
         <tbody>
           {clients.map(c => (
             <tr key={c.id}>
-              <td className="text-center">{c.nom}</td>
-              <td className="text-center">{c.adresse}</td>
-              <td className="text-center">{c.telephone}</td>
-              <td className="text-center">
+              <td className="border px-2 py-1 text-center">{c.nom}</td>
+              <td className="border px-2 py-1 text-center">{c.adresse}</td>
+              <td className="border px-2 py-1 text-center">{c.telephone}</td>
+              <td className="border px-2 py-1 text-center">
                 <Link to={`/clients/edit/${c.id}`}>Modifier</Link>
-                <button onClick={() => handleDelete(c.id)}>Supprimer</button>
+                <button onClick={() => handleDelete(c.id)} className="text-red-500">Supprimer</button>
               </td>
             </tr>
           ))}

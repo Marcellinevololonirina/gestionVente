@@ -36,8 +36,8 @@ const FournisseurForm: React.FC = () => {
     };
 
     return (
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4 w-1/2">
-      <h3 className="text-center">Ajouter un fournisseur</h3>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4 w-1/2 mx-auto mt-10">
+            <h3 className="text-center text-xl font-bold">Ajouter un fournisseur</h3>
             <input value={nom} onChange={e => setNom(e.target.value)} placeholder="Nom" required />
             <input value={adresse} onChange={e => setAdresse(e.target.value)} placeholder="Adresse" />
             <input value={telephone} onChange={e => setTelephone(e.target.value)} placeholder="Téléphone" />

@@ -28,26 +28,26 @@ const FournisseurList: React.FC = () => {
 
   return (
     <div>
-      <Link to="/fournisseurs/create">Ajouter Fournisseur</Link>
-      <h2 className="text-center" >Liste des fournisseurs</h2>
-      <table className="table-auto w-full mt-4">
+      <Link to="/fournisseurs/create" className="bg-blue-500 text-white p-2 rounded">Ajouter Fournisseur</Link>
+      <h2 className="text-center text-2xl font-bold my-4">Liste des fournisseurs</h2>
+      <table className="table-auto w-full border-collapse border border-gray-300">
         <thead>
-          <tr>
-            <th>Nom</th>
-            <th>Adresse</th>
-            <th>Téléphone</th>
-            <th>Actions</th>
+          <tr className="bg-gray-200">
+            <th className="border px-2 py-1">Nom</th>
+            <th className="border px-2 py-1">Adresse</th>
+            <th className="border px-2 py-1">Téléphone</th>
+            <th className="border px-2 py-1">Actions</th>
           </tr>
         </thead>
         <tbody>
           {fournisseurs.map(f => (
             <tr key={f.id}>
-              <td>{f.nom}</td>
-              <td>{f.adresse}</td>
-              <td>{f.telephone}</td>
-              <td>
+              <td className="border px-2 py-1 text-center">{f.nom}</td>
+              <td className="border px-2 py-1 text-center">{f.adresse}</td>
+              <td className="border px-2 py-1 text-center">{f.telephone}</td>
+              <td className="border px-2 py-1 text-center">
                 <Link to={`/fournisseurs/edit/${f.id}`}>Modifier</Link>
-                <button onClick={() => handleDelete(f.id)}>Supprimer</button>
+                <button onClick={() => handleDelete(f.id)} className="text-red-500">Supprimer</button>
               </td>
             </tr>
           ))}

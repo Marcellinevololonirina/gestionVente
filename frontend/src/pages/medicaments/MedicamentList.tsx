@@ -32,7 +32,7 @@ const MedicamentList: React.FC = () => {
 
     return (
         <div className="w-11/12 mx-auto mt-8">
-            <Link to="/medicaments/create" className="bg-green-500 text-white p-2 rounded">
+            <Link to="/medicaments/create" className="bg-blue-500 text-white p-2 rounded">
                 Ajouter Médicament
             </Link>
             <h2 className="text-center text-2xl font-bold my-4">Liste des Médicaments</h2>

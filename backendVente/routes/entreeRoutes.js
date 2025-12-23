@@ -1,10 +1,21 @@
+// routes/entreeRoutes.js
 const router = require("express").Router();
 const controller = require("../controllers/entreeController");
 const auth = require("../middlewares/auth.middleware");
 
-router.get("/liste", auth, controller.getAll);
+// 🔹 Liste de toutes les entrées
+router.get("/", controller.getAll);
+
+// 🔹 Détail d’une entrée
 router.get("/:id", auth, controller.getById);
-router.post("/create", auth, controller.create);
-router.delete("/delete/:id", auth, controller.delete);
+
+// 🔹 Création d’une entrée
+router.post("/", auth, controller.create);
+
+// 🔹 Mise à jour d’une entrée
+router.put("/:id", auth, controller.update);
+
+// 🔹 Suppression d’une entrée
+router.delete("/:id", auth, controller.delete);
 
 module.exports = router;
